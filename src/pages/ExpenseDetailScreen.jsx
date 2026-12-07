@@ -16,7 +16,18 @@ function ExpenseDetailScreen() {
   const { id } = useParams();
   const navigate = useNavigate();
   //Sprint 3, accedemos a la funcion de eliminar la expensa
-  const { expenses, removeExpense } = useExpenses();
+  const { expenses, isLoaded, removeExpense } = useExpenses();
+
+  if (!isLoaded) {
+    return (
+      <main className="detail-page">
+        <section className="detail-card detail-empty" role="status">
+          <h1>Cargando gasto...</h1>
+          <p>Obteniendo la información del movimiento.</p>
+        </section>
+      </main>
+    );
+  }
 
   const expense = expenses.find(
     (item) => item.id === id
@@ -98,7 +109,7 @@ function ExpenseDetailScreen() {
 
         <div className="detail-field">
           <span>Notas</span>
-          <strong>{expense.notes ?? expense.notas ?? 'Sin notas'}</strong>
+          <strong>{expense.notes || 'Sin notas'}</strong>
         </div>
 
 

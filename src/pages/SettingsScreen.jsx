@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import './SettingsScreen.css';
 
 
-const SETTINGS_STORAGE_KEY = 'expensetracker:settings';
+const SETTINGS_STORAGE_KEY = '@expensetracker/settings';
 
 //
 const DEFAULT_SETTINGS = {
@@ -143,7 +143,7 @@ onChange={(event) =>
 
         <div className="settings-info-item">
           <span>Versión</span>
-          <strong>2.0.0 (Sprint 2)</strong>
+          <strong>3.0.0 (Sprint 3)</strong>
         </div>
       </section>
     </main>
