@@ -13,7 +13,7 @@ const formatoMoneda = (monto) =>
 
 export default function HomeScreen() {
   const [isOpen, setIsOpen] = useState(false);
-  const { expenses } = useExpenses();
+  const { expenses, isLoaded } = useExpenses();
 
   const totalGastos = expenses.reduce(
     (total, gasto) => total + Number(gasto.amount ?? gasto.monto ?? 0),
@@ -53,18 +53,32 @@ export default function HomeScreen() {
             <h2 id="summary-title">Resumen de tus gastos</h2>
           </div>
 
-          <p className="summary-label">Total registrado</p>
+          {!isLoaded ? (
+            <p className="summary-status" role="status">
+              Cargando gastos...
+            </p>
+          ) : (
+            <>
+              <p className="summary-label">Total registrado</p>
 
-          <p className="summary-total">
-            {formatoMoneda(totalGastos)}
-          </p>
+              <p className="summary-total">
+                {formatoMoneda(totalGastos)}
+              </p>
 
-          <div className="summary-divider" />
+              <div className="summary-divider" />
 
-          <div className="summary-movements">
-            <span>Movimientos registrados</span>
-            <strong>{expenses.length}</strong>
-          </div>
+              <div className="summary-movements">
+                <span>Movimientos registrados</span>
+                <strong>{expenses.length}</strong>
+              </div>
+
+              {expenses.length === 0 && (
+                <p className="summary-empty">
+                  Todavía no registraste gastos.
+                </p>
+              )}
+            </>
+          )}
         </section>
 
         <section

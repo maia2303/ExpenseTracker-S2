@@ -7,7 +7,7 @@ import './ExpensesScreen.css';
 
 function ExpensesScreen() {
   const [isOpen, setIsOpen] = useState(false);
-  const { expenses } = useExpenses();
+  const { expenses, isLoaded } = useExpenses();
 
   return (
     <main className="expenses-page">
@@ -32,7 +32,11 @@ function ExpensesScreen() {
       <section aria-labelledby="expenses-title">
         <h2 id="expenses-title">Listado de gastos</h2>
 
-        {expenses.length === 0 ? (
+        {!isLoaded ? (
+          <p className="empty-expenses" role="status">
+            Cargando gastos...
+          </p>
+        ) : expenses.length === 0 ? (
           <p className="empty-expenses">
             No tenés gastos registrados todavía. ¡Agregá el primero!
           </p>

@@ -91,7 +91,7 @@ function SettingsScreen() {
 
         <div className="settings-info-item">
           <span>Versión</span>
-          <strong>2.0.0 (Sprint 2)</strong>
+          <strong>3.0.0 (Sprint 3)</strong>
         </div>
       </section>
     </main>

@@ -152,6 +152,18 @@
   font-size: 16px;
 }
 
+.summary-status,
+.summary-empty {
+  margin: 14px 0 0;
+  color: #64748b;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.summary-status {
+  margin-top: 0;
+}
+
 .quick-actions {
   display: flex;
   flex-direction: column;

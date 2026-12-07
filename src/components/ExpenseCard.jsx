@@ -17,7 +17,17 @@ function ExpenseCard({ expense }) {
       >
         <div className="expense-card-info">
           <h2>{expense.title ?? expense.descripcion}</h2>
-          <CategoryBadge categoria={expense.category ?? expense.categoria} />
+          <div className="expense-card-meta">
+            <CategoryBadge categoria={expense.category ?? expense.categoria} />
+            {expense.hasPendingWrites && (
+              <span
+                className="expense-sync-badge"
+                title="Se sincronizará al recuperar conexión"
+              >
+                Pendiente de sincronizar
+              </span>
+            )}
+          </div>
         </div>
 
         <div className="expense-card-amount">
